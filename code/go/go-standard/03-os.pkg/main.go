@@ -67,13 +67,14 @@ func TestRemoveDirAll() {
 }
 
 // 获取当前工作目录
-func TestGetCurrentWorkingDir() {
+func TestGetCurrentWorkingDir() error {
 	dir, err := os.Getwd()
 	if err != nil {
 		fmt.Println("Failed to get current working directory:", err)
 		panic(err)
 	}
 	fmt.Println("Current working directory:", dir)
+	return nil
 }
 
 // 临时目录
@@ -228,5 +229,4 @@ func main() {
 
 	// // 读取文件内容
 	// TestReadFile()
-
 }

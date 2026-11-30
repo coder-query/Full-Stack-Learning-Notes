@@ -30,9 +30,9 @@ func selectionSort(slice []int) {
 	}
 }
 
-func swap(slice []int, i, j int) {
-	var tmp = slice[i]
+func swap(s []int, i, j int) {
+	var tmp = s[i]
 	// 交换切片中索引 i 和 j 的元素
-	slice[i] = slice[j]
-	slice[j] = tmp
+	s[i] = s[j]
+	s[j] = tmp
 }
