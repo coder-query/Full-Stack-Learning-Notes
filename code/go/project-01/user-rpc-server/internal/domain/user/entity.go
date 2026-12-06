@@ -11,7 +11,7 @@ type User struct {
 	// 用户名
 	Username string `gorm:"column:username;type:varchar(64);not null;uniqueIndex;comment:用户名"`
 	// 密码(存放加密后的密文)
-	Password string `gorm:"column:password;type:varchar(128);not null;comment:密码(md5密文)"`
+	Password string `gorm:"column:password;type:varchar(64);not null;comment:密码(md5密文)"`
 	// 昵称
 	Nickname string `gorm:"column:nickname;type:varchar(64);not null;default:'';comment:昵称"`
 	// 手机号
