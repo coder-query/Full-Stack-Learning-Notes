@@ -15,7 +15,7 @@ func main() {
 
 	// 初始化db连接
 	mysqlConnection := db.GetMysqlConnection()
-	logging.Info("数据库连接成功，开始自动迁移表结构")
+	logging.Info("数据库连接成功，开始自动创建表结构")
 
 	// 自动根据传入的数据模型进行创建sql表
 	err := mysqlConnection.AutoMigrate(&user.User{})
