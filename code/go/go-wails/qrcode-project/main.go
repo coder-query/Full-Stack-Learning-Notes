@@ -2,9 +2,10 @@ package main
 
 import (
 	"embed"
-
 	"log"
 	"time"
+
+	"changeme/service"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -38,7 +39,10 @@ func main() {
 		Name:        "qrcode-project",
 		Description: "A demo of using raw HTML & CSS",
 		Services: []application.Service{
-			application.NewService(&GreetService{}),
+			application.NewService(&service.GreetService{}),
+			application.NewServiceWithOptions(service.NewQRService(), application.ServiceOptions{
+				Route: "/qrservice",
+			}),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),

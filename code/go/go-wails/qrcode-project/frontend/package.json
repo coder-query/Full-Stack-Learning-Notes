@@ -5,18 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build:dev": "vue-tsc && vite build --minify false --mode development",
-    "build": "vue-tsc && vite build --mode production",
+    "build:dev": "vite build --minify false --mode development",
+    "build": "vite build --mode production",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@wailsio/runtime": "3.0.0",
-    "vue": "^3.2.45"
+    "@wailsio/runtime": "3.0.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.0",
-    "typescript": "~5.9.3",
-    "vite": "^8.2.4",
-    "vue-tsc": "^3.3.12"
+    "typescript": "^5.9.3",
+    "vite": "^8.2.4"
   }
 }
