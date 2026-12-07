@@ -6,18 +6,18 @@
 // @ts-ignore: Unused imports
 import { Create as $Create } from "@wailsio/runtime";
 
-export class Todo {
+export class Note {
     /**
-     * Creates a new Todo instance.
-     * @param {Partial<Todo>} [$$source = {}] - The source object to create the Todo.
+     * Creates a new Note instance.
+     * @param {Partial<Note>} [$$source = {}] - The source object to create the Note.
      */
     constructor($$source = {}) {
         if (!("id" in $$source)) {
             /**
              * @member
-             * @type {number}
+             * @type {string}
              */
-            this["id"] = 0;
+            this["id"] = "";
         }
         if (!("title" in $$source)) {
             /**
@@ -26,24 +26,46 @@ export class Todo {
              */
             this["title"] = "";
         }
-        if (!("completed" in $$source)) {
+        if (!("content" in $$source)) {
             /**
              * @member
-             * @type {boolean}
+             * @type {string}
              */
-            this["completed"] = false;
+            this["content"] = "";
+        }
+        if (!("createdAt" in $$source)) {
+            /**
+             * @member
+             * @type {Date}
+             */
+            this["createdAt"] = new Date("0001-01-01T00:00:00.000Z");
+        }
+        if (!("updatedAt" in $$source)) {
+            /**
+             * @member
+             * @type {Date}
+             */
+            this["updatedAt"] = new Date("0001-01-01T00:00:00.000Z");
         }
 
         Object.assign(this, $$source);
     }
 
     /**
-     * Creates a new Todo instance from a string or object.
+     * Creates a new Note instance from a string or object.
      * @param {any} [$$source = {}]
-     * @returns {Todo}
+     * @returns {Note}
      */
     static createFrom($$source = {}) {
+        const $$createField3_0 = $Create.DateFromTime;
+        const $$createField4_0 = $Create.DateFromTime;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
-        return new Todo(/** @type {Partial<Todo>} */($$parsedSource));
+        if ("createdAt" in $$parsedSource) {
+            $$parsedSource["createdAt"] = $$createField3_0($$parsedSource["createdAt"]);
+        }
+        if ("updatedAt" in $$parsedSource) {
+            $$parsedSource["updatedAt"] = $$createField4_0($$parsedSource["updatedAt"]);
+        }
+        return new Note(/** @type {Partial<Note>} */($$parsedSource));
     }
 }
