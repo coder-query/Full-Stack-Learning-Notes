@@ -1,27 +1,54 @@
-import { useState } from "react";
+import React from "react";
+
 function App() {
-  const [message, setMessage] = useState("Hello, React 19!");
+  const [username, setUsername] = React.useState("");
+  const [password, setPassword] = React.useState("");
+
+  const usernameClass =
+    username.length <= 2 && username.length > 0 ? "input-error" : "";
+  const passwordClass =
+    password.length <= 2 && password.length > 0 ? "input-error" : "";
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    if (username.length < 0 || password.length < 0) {
+      alert("Invalid username or password");
+      return;
+    }
+
+    if (username != "admin" && password != "admin123") {
+      alert("账号密码错误");
+      return;
+    }
+    alert(`Username: ${username} Password: ${password}`);
+    setUsername("");
+    setPassword("");
+  }
+
   return (
-    <div className="App">
-      <h1>{message}</h1>
-      <input
-        style={{ width: "300px", height: "30px", fontSize: "20px" }}
-        type="text"
-        onChange={(event) => {
-          setMessage(event.target.value);
-        }}
-      />
-      <br
-        style={{
-          margin: "10px",
-        }}
-      />
-      <header className="App-header">
-        <p>
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-      </header>
-    </div>
+    <main>
+      <h2>Login Form</h2>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={username}
+          className={usernameClass}
+          onChange={(event) => setUsername(event.target.value)}
+        />
+        <br />
+        <input
+          type="password"
+          value={password}
+          className={passwordClass}
+          onChange={(event) => setPassword(event.target.value)}
+        />
+
+        <br />
+        <button type="submit">Login</button>
+      </form>
+    </main>
   );
 }
 
