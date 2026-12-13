@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <!-- <h2>Hello Vue 3!</h2> -->
+    <div id="app">v-model数据: <input type="text" v-model="message" /></div>
+
+    <script>
+      const { createApp } = Vue;
+      const vueAppOptions = {
+        data() {
+          return {
+            message: "Hello Vue 3!",
+          };
+        },
+      };
+      createApp(vueAppOptions).mount("#app");
+    </script>
+  </body>
+</html>
